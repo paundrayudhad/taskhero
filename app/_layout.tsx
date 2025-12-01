@@ -1,88 +1,76 @@
+// taskhero/app/_layout.tsx
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import "react-native-reanimated";
-
-import { useColorScheme } from "@/hooks/use-color-scheme";
+import { useColorScheme } from "@/hooks/use-color-scheme"; // Hook deteksi tema
 import {
-  Provider as PaperProvider,
+  PaperProvider,
   MD3LightTheme,
   MD3DarkTheme,
 } from "react-native-paper";
 
-export const unstable_settings = {
-  anchor: "(tabs)",
-};
-
-// 🎨 Custom Color Scheme (Biru + Oranye)
+// 🌞 TEMA TERANG (Fresh Blue & White)
 const LightTheme = {
   ...MD3LightTheme,
   colors: {
     ...MD3LightTheme.colors,
-    primary: "#007AFF",
-    secondary: "#FF9500",
-
-    // 🔥 background oranye terang
-    background: "#FFE5CC",
-    surface: "#FFFFFF",
-
-    outline: "#CED4DA",
-    error: "#FF3B30",
+    primary: '#5B73E8', 
+    onPrimary: '#FFFFFF',
+    secondary: '#00C853',
+    background: '#F4F7FA', // Abu kebiruan cerah
+    surface: '#FFFFFF',    // Kartu putih
+    surfaceVariant: '#E1E2EC',
+    onSurface: '#1A1B1F',  // Teks hitam pekat
+    onSurfaceVariant: '#44474F', // Teks abu tua
+    outline: '#E0E0E0',
+    error: '#BA1A1A',
   },
 };
 
+// 🌙 TEMA GELAP (Deep Blue & Dark Grey)
 const DarkTheme = {
   ...MD3DarkTheme,
   colors: {
     ...MD3DarkTheme.colors,
-    primary: "#4D9BFF",
-    secondary: "#FFB258",
-
-    // 🔥 oranye gelap
-    background: "#CC6A00",
-    surface: "#1C1C1E",
-
-    outline: "#3A3A3C",
-    error: "#FF453A",
+    primary: '#BAC3FF', // Biru muda agar kontras di gelap
+    onPrimary: '#182C83',
+    secondary: '#69DB85',
+    background: '#121212', // Hitam pekat (AMOLED friendly)
+    surface: '#1E1E1E',    // Abu gelap untuk kartu
+    surfaceVariant: '#44474F',
+    onSurface: '#E3E2E6',  // Teks putih gading
+    onSurfaceVariant: '#C4C6CF', // Teks abu muda
+    outline: '#8E9099',
+    error: '#FFB4AB',
   },
 };
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const theme = colorScheme === "dark" ? DarkTheme : LightTheme;
+  const colorScheme = useColorScheme(); // Deteksi setting HP (dark/light)
+  
+  // Pilih tema berdasarkan setting HP
+  const theme = colorScheme === 'dark' ? DarkTheme : LightTheme;
 
   return (
     <PaperProvider theme={theme}>
-      <Stack
+      {/* StatusBar ikut berubah (putih di dark mode, hitam di light mode) */}
+      <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
       
+      <Stack
         screenOptions={{
-          headerStyle: { backgroundColor: theme.colors.primary },
-          headerTintColor: "white",
+          headerShown: false,
           contentStyle: { backgroundColor: theme.colors.background },
         }}
       >
-        {/* Tabs utama */}
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-
-        {/* Modal Add Task */}
-        <Stack.Screen
-          name="(modals)/add-task"
-          options={{
-            presentation: "formSheet", // Floating window iOS, modal Android
-            title: "Tambah Tugas",
-          }}
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen 
+          name="(modals)/add-task" 
+          options={{ presentation: 'modal' }} 
         />
-
-        {/* Modal Task Detail */}
-        <Stack.Screen
-          name="(modals)/task-detail"
-          options={{
-            presentation: "formSheet",
-            title: "Detail Tugas",
-          }}
+        <Stack.Screen 
+          name="(modals)/task-detail" 
+          options={{ presentation: 'modal' }} 
         />
       </Stack>
-
-      <StatusBar style={colorScheme === "dark" ? "light" : "dark"} />
     </PaperProvider>
   );
 }

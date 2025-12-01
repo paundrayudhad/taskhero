@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "TaskHero",
-    "slug": "TaskHero",
+    "slug": "taskhero",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -48,8 +48,9 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "38783d92-1845-44bf-94dc-2743d50b9d50"
+        "projectId": "10f94344-6cc4-41c8-842c-175b46e813df"
       }
-    }
+    },
+    "owner": "paundr14"
   }
 }
